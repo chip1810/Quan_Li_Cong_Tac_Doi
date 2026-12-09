@@ -1,0 +1,103 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #17203388;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 80px #0003;
+  width: min(100%, 720px);
+  max-height: 90dvh;
+  overflow: auto;
+  outline: none;
+  min-width: 0;
+}
+.modal > header {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  gap: 8px;
+}
+.modal > header h2 {
+  overflow-wrap: anywhere;
+}
+.modal > header button {
+  font-size: 1.5rem;
+  padding: 4px 10px;
+}
+.modal-body {
+  padding: 20px 22px;
+}
+.modal-body > * + * {
+  margin-top: 16px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.detail-grid > div {
+  background: #f6f7fa;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+.detail-grid dt {
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.detail-grid dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+.attachment,
+.task-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.attachment > * + *,
+.task-actions > * + * {
+  margin-top: 12px;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: #f6f7fa;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.file-row > span {
+  flex: 1;
+  min-width: 100px;
+  overflow-wrap: anywhere;
+}
+.upload {
+  padding: 14px;
+  border: 1px dashed #c7a0ad;
+  border-radius: 9px;
+  background: #fff8fa;
+}
+.upload input {
+  padding: 8px;
+  font-size: 0.8rem;
+}

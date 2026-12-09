@@ -1,0 +1,12 @@
+import React from "react";
+import { taskStatuses } from "../../../../../shared/config.mjs";
+import { Icon } from "../../components/ui/Icon.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Status } from "../../components/ui/Status.jsx";
+import { canEdit,valueText } from "./resourceUtils.js";
+import { today,dateText } from "../../utils/format.js";
+export function ResourceCards({kind,rows,data,columns,view,user,onDetail,onEdit,onDelete}) {
+ const card = r => <article className="record-card" key={r.id}><div className="record-card-top"><span className="record-icon"><Icon name={kind} size={22}/></span><div><button className="text-link record-title" onClick={()=>onDetail(r)}>{columns[0] ? valueText(columns[0],r,data) : r.name}</button>{r.status && <div><Status value={r.status}/></div>}</div></div><dl>{columns.slice(1).map(f=><div key={f.key}><dt>{f.label}</dt><dd>{valueText(f,r,data)}</dd></div>)}{kind==='tasks' && <div><dt>Hạn hoàn thành</dt><dd>{dateText(r.dueDate)} {r.dueDate && r.dueDate<today() && !["Hoàn thành","Chờ duyệt"].includes(r.status) && <span className="status red">Quá hạn</span>}</dd></div>}{kind==='competitions' && <div><dt>Tổng điểm</dt><dd>{r.total}/100</dd></div>}</dl><div className="record-actions"><Button variant="secondary" onClick={()=>onDetail(r)}>Chi tiết <Icon name="arrow" size={14}/></Button>{canEdit(user,kind,r,data)&&r.status!=="Hoàn thành"&&<Button variant="ghost" title="Sửa" aria-label="Sửa" onClick={()=>onEdit(r)}><Icon name="edit" size={16}/></Button>}{user.role==='ADMIN'&&kind!=='enrollments'&&<Button variant="danger" title="Xóa" aria-label="Xóa" onClick={()=>onDelete(r)}><Icon name="delete" size={16}/></Button>}</div></article>;
+ if(view==='board') {const unknown=rows.filter(r=>!taskStatuses.includes(r.status)); const groups=[...taskStatuses.map(status=>[status,rows.filter(r=>r.status===status)]),...(unknown.length?[["Khác",unknown]]:[])];return <div className="kanban-wrap"><p className="muted small">Bảng trạng thái chỉ xem. Mở chi tiết nhiệm vụ để thực hiện các thao tác được cấp quyền.</p><div className="kanban">{groups.map(([status,items])=><section className="kanban-column" key={status}><header><strong>{status}</strong><span>{items.length}</span></header>{items.length?items.map(card):<p className="kanban-empty">Không có nhiệm vụ</p>}</section>)}</div></div>}
+ return <div className="record-grid">{rows.map(card)}</div>;
+}

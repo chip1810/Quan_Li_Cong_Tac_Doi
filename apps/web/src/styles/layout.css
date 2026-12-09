@@ -1,0 +1,256 @@
+.shell {
+  min-height: 100dvh;
+}
+.sidebar {
+  width: var(--sidebar);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  z-index: 30;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 24px 19px 22px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.brand img {
+  width: 43px;
+  border-radius: 10px;
+}
+.brand b {
+  display: block;
+  font-size: 0.95rem;
+  letter-spacing: 0.045em;
+  color: var(--brand);
+}
+.brand small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.sidebar nav {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: #475569;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 550;
+  min-height: 40px;
+}
+.nav-link:hover {
+  background: #f5f5f8;
+}
+.nav-link.active {
+  color: var(--brand);
+  background: #fcebf0;
+  font-weight: 750;
+}
+.nav-link .icon {
+  font-size: 1.1rem;
+}
+.nav-heading {
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8792a5;
+  padding: 18px 11px 7px;
+  font-weight: 750;
+}
+.nav-count {
+  margin-left: auto;
+  background: var(--brand);
+  border-radius: 12px;
+  color: white;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+}
+.sidebar-footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 18px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.workspace {
+  margin-left: var(--sidebar);
+  min-width: 0;
+}
+.topbar {
+  height: 75px;
+  padding: 0 28px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.top-title {
+  min-width: 0;
+  flex: 1;
+}
+.top-title b {
+  display: block;
+  font-size: 0.95rem;
+}
+.top-title small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.bell {
+  position: relative;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.5rem;
+  color: #475569;
+}
+.bell i,
+.unread-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  right: 7px;
+  top: 7px;
+}
+.profile {
+  position: relative;
+}
+.profile summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+}
+.profile summary::-webkit-details-marker {
+  display: none;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #fcebf0;
+  color: var(--brand);
+  font-weight: 750;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.profile-label {
+  max-width: 180px;
+}
+.profile-label b,
+.profile-label small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.profile-label small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  margin-top: 4px;
+}
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 175px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 25px #0002;
+  padding: 8px;
+  border-radius: 10px;
+  display: grid;
+}
+.content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.filterbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filterbar label {
+  width: min(220px, 100%);
+  font-size: 0.75rem;
+}
+.filterbar select {
+  min-height: 38px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+.connection {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #13815e;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  padding-bottom: 10px;
+}
+.connection i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.connection.offline {
+  color: #b45309;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-heading p {
+  margin-top: 5px;
+  font-size: 0.86rem;
+}

@@ -1,1 +1,1 @@
-{"name":"@son-tay-ha/web","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview"},"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"vite":"^6.1.0"}}
+{"name":"@son-tay-ha/web","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview"},"dependencies":{"lucide-react":"^1.89.0","motion":"^15.0.2","react":"^19.0.0","react-dom":"^19.0.0","sonner":"^2.0.8"},"devDependencies":{"vite":"^6.1.0"}}

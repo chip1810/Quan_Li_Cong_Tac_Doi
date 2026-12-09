@@ -1,0 +1,55 @@
+.report-title {
+  text-align: center;
+  line-height: 1.5;
+}
+.report-title > * + * {
+  margin-top: 8px;
+}
+.report-title h2:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.notification.unread {
+  background: #fff9fb;
+}
+.notification .unread-dot {
+  top: 50%;
+  position: static;
+  flex-shrink: 0;
+}
+.content-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 16px 0;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  background: #135d49;
+  color: white;
+  padding: 15px 18px;
+  border-radius: 10px;
+  max-width: min(420px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 30px #0002;
+}
+.toast.bad {
+  background: #9f1239;
+}
+.toast button {
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 1.3rem;
+}
+.menu-toggle,
+.mobile-close,
+.bottom-nav,
+.scrim {
+  display: none;
+}
