@@ -1,0 +1,1 @@
+{"name":"@son-tay-ha/server","private":true,"type":"module","dependencies":{"exceljs":"^4.4.0","pg":"^8.23.1"}}
