@@ -4,12 +4,25 @@ import { Button } from "../../components/ui/Button.jsx";
 import { Alert } from "../../components/feedback/Alert.jsx";
 import { roles } from "../../../../../shared/config.mjs";
 import { Modal } from "../../components/dialogs/Modal.jsx";
+import { Search, X, RotateCcw } from "lucide-react";
 
-export function Accounts({ data, toast, onSaved }) {
+function normalizeText(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .trim();
+}
+
+export function Accounts({ data, filters = {}, toast, onSaved }) {
   const [rows, setRows] = useState([]),
     [form, setForm] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const load = () =>
     api("/accounts")
       .then(setRows)
@@ -17,6 +30,51 @@ export function Accounts({ data, toast, onSaved }) {
   useEffect(() => {
     load();
   }, []);
+
+
+  const filteredRows = rows.filter((account) => {
+    // Lọc theo phân hiệu
+    const matchCampus =
+      !filters.campusId ||
+      account.campusId === filters.campusId;
+
+    // Lọc theo vai trò
+    const matchRole =
+      !roleFilter ||
+      account.role === roleFilter;
+
+    // Lọc theo trạng thái
+    const matchStatus =
+      !statusFilter ||
+      (statusFilter === "active" && account.active) ||
+      (statusFilter === "inactive" && !account.active);
+
+    // Tên phân hiệu
+    const campusName = data.campuses.find(
+      (c) => c.id === account.campusId
+    )?.name || (["ADMIN", "MANAGER"].includes(account.role) ? "Toàn trường" : "");
+
+    // Tìm kiếm không dấu
+    const searchText = normalizeText([
+      account.name,
+      account.email,
+      roles[account.role],
+      campusName,
+    ].join(" "));
+
+    const matchSearch = searchText.includes(
+      normalizeText(query)
+    );
+
+    return (
+      matchCampus &&
+      matchRole &&
+      matchStatus &&
+      matchSearch
+    );
+  });
+
+
   return (
     <>
       <div className="page-heading">
@@ -29,13 +87,106 @@ export function Accounts({ data, toast, onSaved }) {
         <Button
           onClick={() => {
             setError("");
-            setForm({ role: "TEACHER", active: true });
+            setForm({
+              role: "TEACHER",
+              active: true,
+              campusId: filters.campusId || "",
+              teacherId: "",
+            });
           }}
         >
           ＋ Tạo tài khoản
         </Button>
       </div>
       <Alert message={!form && error} />
+
+      <div className="panel account-toolbar">
+        <div className="account-toolbar-heading">
+          <div>
+            <h2>Danh sách tài khoản</h2>
+
+            <p className="muted small">
+              Hiển thị {filteredRows.length}/{rows.length}
+              {" "}tài khoản
+            </p>
+          </div>
+        </div>
+
+        <div className="account-filters">
+
+          {/* Search */}
+          <div className="search account-search">
+            <Search size={19} />
+
+            <input
+              type="search"
+              aria-label="Tìm kiếm tài khoản"
+              placeholder="Tìm họ tên, email..."
+              value={query}
+              onChange={(e) =>
+                setQuery(e.target.value)
+              }
+            />
+
+            {query && (
+              <button
+                type="button"
+                className="account-clear-search"
+                aria-label="Xóa từ khóa"
+                title="Xóa từ khóa"
+                onClick={() => setQuery("")}
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+
+          {/* Role Filter */}
+          <select
+            aria-label="Lọc theo vai trò"
+            value={roleFilter}
+            onChange={(e) =>
+              setRoleFilter(e.target.value)
+            }
+          >
+            <option value="">Mọi vai trò</option>
+
+            {Object.entries(roles).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+
+          {/* Status Filter */}
+          <select
+            aria-label="Lọc theo trạng thái"
+            value={statusFilter}
+            onChange={(e) =>
+              setStatusFilter(e.target.value)
+            }
+          >
+            <option value="">Mọi trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="inactive">Đã khóa</option>
+          </select>
+
+          {/* Reset Filters */}
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setQuery("");
+              setRoleFilter("");
+              setStatusFilter("");
+            }}
+          >
+            <RotateCcw size={16} />
+            Xóa bộ lọc
+          </Button>
+
+        </div>
+      </div>
+
       <section className="panel table-wrap responsive-table">
         <table>
           <thead>
@@ -43,18 +194,59 @@ export function Accounts({ data, toast, onSaved }) {
               <th>Họ tên</th>
               <th>Email</th>
               <th>Vai trò</th>
+              <th>Phân hiệu</th>
               <th>Trạng thái</th>
               <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
+            {filteredRows.length === 0 && (
+              <tr>
+                <td
+                  colSpan={6}
+                  style={{
+                    textAlign: "center",
+                    padding: "48px 16px",
+                  }}
+                >
+                  <div className="account-empty">
+                    <Search size={32} />
+
+                    <h3>Không tìm thấy tài khoản</h3>
+
+                    <p className="muted">
+                      Thử thay đổi từ khóa, phân hiệu
+                      hoặc bộ lọc đang sử dụng.
+                    </p>
+
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        setQuery("");
+                        setRoleFilter("");
+                        setStatusFilter("");
+                      }}
+                    >
+                      Xóa bộ lọc tìm kiếm
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            )}
+            {filteredRows.map((r) => (
               <tr key={r.id}>
                 <td data-label="Họ tên" className="first-cell">
                   {r.name}
                 </td>
                 <td data-label="Email">{r.email}</td>
                 <td data-label="Vai trò">{roles[r.role]}</td>
+                <td data-label="Phân hiệu">
+                  {r.campusId
+                    ? data.campuses.find((c) => c.id === r.campusId)?.name || "Không xác định"
+                    : ["ADMIN", "MANAGER"].includes(r.role)
+                      ? "Toàn trường"
+                      : "Chưa phân hiệu"}
+                </td>
                 <td data-label="Trạng thái">
                   {r.active ? "Hoạt động" : "Đã khóa"}
                 </td>

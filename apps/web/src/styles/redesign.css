@@ -207,3 +207,154 @@ label{color:var(--ink)} input,select,textarea{background:var(--surface);color:va
         height: 17px;
     }
 }
+
+
+/* ========================================
+   ACCOUNT MANAGEMENT TOOLBAR
+   ======================================== */
+
+.account-toolbar {
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.account-toolbar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.account-toolbar-heading h2 {
+    margin: 0 0 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.account-toolbar-heading p {
+    margin: 0;
+}
+
+.account-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.account-search {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.account-search > svg {
+    flex-shrink: 0;
+}
+
+.account-filters select {
+    flex: 1 1 160px;
+    min-width: 0;
+    width: auto;
+}
+
+.account-filters > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.account-clear-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+
+    margin: 0;
+    padding: 0;
+    gap: 0;
+
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.account-clear-search:hover {
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.account-clear-search svg {
+    display: block;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.account-search input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.account-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.account-empty h3,
+.account-empty p {
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .account-search {
+        flex-basis: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .account-toolbar {
+        padding: 14px;
+    }
+
+    .account-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr)
+                               minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .account-search {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .account-filters select {
+        width: 100%;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .account-filters > button {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
