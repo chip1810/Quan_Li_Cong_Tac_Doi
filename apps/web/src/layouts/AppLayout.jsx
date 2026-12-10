@@ -66,9 +66,9 @@ export function Shell({ user, onLogout, onUser }) {
   const refreshNotes = () =>
     api("/notifications")
       .then(setNotes)
-      .catch(() => {});
+      .catch(() => { });
   useEffect(() => {
-    refresh().catch(() => {});
+    refresh().catch(() => { });
     refreshNotes();
     const poll = setInterval(() => {
       if (navigator.onLine) refreshNotes();
@@ -76,7 +76,7 @@ export function Shell({ user, onLogout, onUser }) {
     const sync = () => {
       setOnline(navigator.onLine);
       if (navigator.onLine) {
-        refresh().catch(() => {});
+        refresh().catch(() => { });
         refreshNotes();
       }
     };
@@ -113,7 +113,7 @@ export function Shell({ user, onLogout, onUser }) {
           <h2>Đang tải dữ liệu</h2>
           <Alert message={error} />
           {error && (
-            <Button onClick={() => refresh().catch(() => {})}>Thử lại</Button>
+            <Button onClick={() => refresh().catch(() => { })}>Thử lại</Button>
           )}
           <Button variant="secondary" onClick={() => onLogout()}>
             Đăng xuất
@@ -123,12 +123,12 @@ export function Shell({ user, onLogout, onUser }) {
     );
   return (
     <div className={"shell" + (collapsed ? " compact-shell" : "")}>
-      <AppSidebar {...{drawer, setDrawer, page, navigate, notes, user, collapsed, setCollapsed}} />
+      <AppSidebar {...{ drawer, setDrawer, page, navigate, notes, user, collapsed, setCollapsed }} />
       {drawer && <div className="scrim" onClick={() => setDrawer(false)} />}
       <div className="workspace">
-        <AppHeader {...{page, user, theme, setTheme, navigate, notes, setDrawer, setPassword, onLogout, collapsed, setCollapsed}} />
+        <AppHeader {...{ page, user, theme, setTheme, navigate, notes, setDrawer, setPassword, onLogout, collapsed, setCollapsed }} />
         <main className="content">
-          <ContextBar {...{data, filters, setFilters, user, online}} />
+          <ContextBar {...{ data, filters, setFilters, user, online }} />
           {!online && (
             <div className="offline-alert">
               Đang ngoại tuyến. Có thể xem dữ liệu đã tải trong phiên này; lưu
@@ -137,43 +137,48 @@ export function Shell({ user, onLogout, onUser }) {
           )}
           <Alert message={error} />
           <PageTransition page={page}>
-          {page === "dashboard" ? (
-            <Dashboard
-              data={data}
-              filters={filters}
-              user={user}
-              onNavigate={navigate}
-            />
-          ) : resourcePages[page] ? (
-            <ModulePage
-              key={page}
-              data={data}
-              user={user}
-              filters={filters}
-              onSaved={refresh}
-              toast={toast}
-              selectedTask={selectedTask}
-              onClearTask={() => setSelectedTask(null)}
-            />
-          ) : page === "reports" ? (
-            <Reports data={data} filters={filters} toast={toast} />
-          ) : page === "accounts" ? (
-            <Accounts data={data} toast={toast} onSaved={refresh} />
-          ) : page === "audit" ? (
-            <Audit />
-          ) : (
-            <Notifications
-              items={notes}
-              onRefresh={refreshNotes}
-              onNavigate={navigate}
-              toast={toast}
-            />
-          )}
+            {page === "dashboard" ? (
+              <Dashboard
+                data={data}
+                filters={filters}
+                user={user}
+                onNavigate={navigate}
+              />
+            ) : resourcePages[page] ? (
+              <ModulePage
+                key={page}
+                data={data}
+                user={user}
+                filters={filters}
+                onSaved={refresh}
+                toast={toast}
+                selectedTask={selectedTask}
+                onClearTask={() => setSelectedTask(null)}
+              />
+            ) : page === "reports" ? (
+              <Reports data={data} filters={filters} toast={toast} />
+            ) : page === "accounts" ? (
+              <Accounts
+                data={data}
+                filters={filters}
+                toast={toast}
+                onSaved={refresh}
+              />
+            ) : page === "audit" ? (
+              <Audit />
+            ) : (
+              <Notifications
+                items={notes}
+                onRefresh={refreshNotes}
+                onNavigate={navigate}
+                toast={toast}
+              />
+            )}
           </PageTransition>
           <footer className="content-footer">{school} · Hệ thống nội bộ</footer>
         </main>
       </div>
-      <MobileNavigation {...{page, navigate, setDrawer}} />
+      <MobileNavigation {...{ page, navigate, setDrawer }} />
     </div>
   );
 }
